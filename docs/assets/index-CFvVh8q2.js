@@ -21,18 +21,580 @@ Selengkapnya: ${e.url}
 
 #ChefGenie`:`${n}
 
-${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Pedagang sayur berangkat tanpa tahu apa yang akan dibeli`,ringkas:`Pembeli takut kehabisan, pedagang takut tidak habis. Titip belanja bisa menjawab keduanya.`,kategori:`Cerita Pedagang`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`pedagang-keliling-berangkat-tanpa-tahu-pesanan`,situs:`titipo`,menit:1,html:`<p>Pagi-pagi, pedagang sayur keliling sudah harus memutuskan isi gerobaknya. Berapa ikat kangkung? Perlu bawa tempe lebih banyak? Ia menebak dari pengalaman kemarin, lalu berangkat.</p>
-<p>Di rumah, pembelinya juga menebak. Bayamnya masih ada atau sudah diambil tetangga? Kalau habis, menu hari itu ikut berubah.</p>
-<h2>Dua tebakan yang sebenarnya bisa bertemu</h2>
-<p>Kalau pembeli memberi tahu kebutuhannya semalam sebelumnya, pedagang tidak perlu menebak semuanya. Pembeli lebih tenang, dan risiko sisa dagangan berkurang.</p>
-<p>Cara ini sudah dikenal banyak orang. Ada yang menitip pesan langsung, ada yang lewat WhatsApp. Kesulitannya muncul saat pesanan makin banyak: tercecer di percakapan, salah catat, atau lupa dibawa.</p>
+${e.url}`}(e,a),T=[...S].length,ie=x.batas&&T>x.batas,ae=JSON.stringify([d,p,l,s,x.format]),oe=_?.kunci===ae,se=_?.format===x.format;C.useEffect(()=>(n.current.showModal(),()=>clearTimeout(i.current)),[]),C.useEffect(()=>()=>{_&&URL.revokeObjectURL(_.url)},[_]),C.useEffect(()=>{let t=++r.current,n=setTimeout(async()=>{try{let n=await ye({judul:d.trim()||e.judul,sub:p&&!e.kutipan?e.ringkas:``,kutipan:!!e.kutipan,sumber:e.judul,label:e.label,nama:e.nama,alamat:e.url.replace(/^https:\/\/|\/$/g,``).replace(/\/artikel\/.*/,``),aksen:e.slug===`chefgenie`?`#DCEACD`:e.d.aksen,foto:be[`../aset/${e.slug===`chefgenie`?`hero`:`kartu-${e.slug}`}.webp`]},re.find(e=>e.id===l),x.format,s);t===r.current&&v({url:URL.createObjectURL(n),blob:n,kunci:ae,format:x.format})}catch{t===r.current&&b(`Gambar belum bisa dibuat di peramban ini. Tautan dan caption tetap bisa dibagikan.`)}},120);return()=>clearTimeout(n)},[ae,e]);let E=e=>{b(e),clearTimeout(i.current),i.current=setTimeout(()=>b(``),6e3)},ce=async(e,t)=>E(await O(e)?t:`Belum bisa menyalin otomatis. Pilih teksnya, lalu salin sendiri.`),le=`${e.nama.toLowerCase()}-${s}-${x.format}.png`,ue=()=>{Object.assign(document.createElement(`a`),{href:_.url,download:le}).click()},de={target:`_blank`,rel:`noopener noreferrer`},fe=e=>`tombol ${e?`utama`:`kedua`}`;return w.jsx(`dialog`,{ref:n,className:`studio`,"aria-labelledby":`j-studio`,onClose:t,onClick:e=>e.target===n.current&&n.current.close(),children:w.jsxs(`div`,{className:`studio-isi`,children:[w.jsxs(`div`,{className:`studio-kepala`,children:[w.jsx(`h2`,{id:`j-studio`,children:e.kutipan?`Bagikan kutipan`:`Bagikan ${e.artikel?`artikel`:e.nama}`}),w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:()=>n.current.close(),children:`Tutup`})]}),w.jsx(Ce,{nama:`Platform`,daftar:Se.map(e=>[e.id,e.nama]),nilai:a,ubah:o}),w.jsxs(`div`,{className:`studio-badan`,children:[w.jsxs(`div`,{className:`pratinjau`,"data-format":x.format,"aria-busy":!oe,children:[a!==`cerita`&&w.jsxs(`p`,{className:`pratinjau-akun`,children:[w.jsx(ee,{}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:e.nama}),x.nama]})]}),w.jsxs(`div`,{className:`pratinjau-gambar`,style:{aspectRatio:te[x.format].join(`/`)},children:[se&&w.jsx(`img`,{src:_.url,alt:`Pratinjau gambar: ${d}`}),a===`cerita`&&w.jsx(`span`,{className:`stiker`,children:`Stiker tautan di sini`})]}),a!==`cerita`&&w.jsx(`p`,{className:`pratinjau-teks`,children:S})]}),w.jsxs(`div`,{className:`studio-atur`,children:[w.jsx(Ce,{nama:`Tata letak`,daftar:ne,nilai:s,ubah:c}),w.jsx(Ce,{nama:`Warna`,daftar:re.map(t=>[t.id,t.nama,t.bg||(e.slug===`chefgenie`?`#DCEACD`:e.d.aksen)]),nilai:l,ubah:u}),w.jsxs(`label`,{className:`isian`,children:[`Tulisan di gambar`,w.jsx(`textarea`,{rows:`3`,maxLength:`280`,value:d,onChange:e=>f(e.target.value)})]}),!e.kutipan&&w.jsxs(`label`,{className:`centang`,children:[w.jsx(`input`,{type:`checkbox`,checked:p,onChange:e=>m(e.target.checked)}),`Tampilkan ringkasan di gambar`]}),a===`cerita`?w.jsx(`p`,{className:`petunjuk`,children:`Setelah gambar masuk ke Story, tambahkan stiker Tautan dan tempel alamatnya.`}):w.jsxs(`label`,{className:`isian`,children:[`Caption`,w.jsx(`textarea`,{rows:`6`,value:S,onChange:e=>g({...h,[a]:e.target.value})}),x.batas&&w.jsxs(`small`,{className:ie?`lewat`:``,children:[T,` dari `,x.batas,` karakter`]})]}),w.jsxs(`div`,{className:`studio-aksi`,children:[x.teks&&w.jsxs(`a`,{className:fe(!0),href:ie?void 0:x.teks(S),"aria-disabled":ie||void 0,...de,children:[`Kirim ke `,x.nama]}),x.tempel&&w.jsxs(`a`,{className:fe(!0),href:x.tempel(e.url),onClick:()=>ce(S,`Caption disalin. Tempel di kotak kiriman ${x.nama}.`),...de,children:[`Buka `,x.nama]}),w.jsx(`button`,{type:`button`,className:fe(!x.teks&&!x.tempel),disabled:!oe,onClick:async function(){let t=O(a===`cerita`?e.url:S),n=a===`cerita`?`Tautan`:`Caption`;if(D){try{await navigator.share({files:[new File([_.blob],le,{type:`image/png`})]})}catch(e){e.name!==`AbortError`&&E(`Menu berbagi tidak terbuka. Coba unduh gambarnya.`);return}await t&&E(`${n} sudah disalin, tinggal ditempel.`)}else ue(),E(await t?`Gambar diunduh dan ${n.toLowerCase()} disalin.`:`Gambar diunduh.`)},children:D?`Bagikan gambar`:`Unduh gambar`}),w.jsx(`button`,{type:`button`,className:fe(),onClick:()=>a===`cerita`?ce(e.url,`Tautan disalin.`):ce(S,`Caption disalin.`),children:a===`cerita`?`Salin tautan`:`Salin caption`})]}),(x.teks||x.tempel)&&w.jsxs(`p`,{className:`petunjuk`,children:[`Tautan saja menampilkan gambar bawaan halaman. Agar gambar ini yang tampil, `,D?`pilih Bagikan gambar`:`unduh lalu lampirkan`,`.`]}),w.jsx(`p`,{className:`kabar`,role:`status`,children:y})]})]})]})})}var Te=e=>Object.keys(h).find(t=>h[t]===e)??`chefgenie`,Ee=(e,t,n)=>t?{d:e,slug:Te(e),nama:e.nama,judul:t.judul,ringkas:t.ringkas,label:t.kategori,url:`${g(e)}artikel/${t.id}/`,artikel:!0,kutipan:n}:{d:e,slug:Te(e),nama:e.nama,judul:e.judul,ringkas:e.ringkas,label:e.kategori,url:g(e)};function k({d:e,artikel:t,kelas:n=`buka-bagikan`,children:r=`Bagikan`}){let[i,a]=C.useState(null);return w.jsxs(w.Fragment,{children:[w.jsxs(`button`,{className:n,type:`button`,onClick:()=>a(Ee(e,t)),children:[w.jsxs(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:[w.jsx(`circle`,{cx:`18`,cy:`5`,r:`2.6`}),w.jsx(`circle`,{cx:`6`,cy:`12`,r:`2.6`}),w.jsx(`circle`,{cx:`18`,cy:`19`,r:`2.6`}),w.jsx(`path`,{d:`M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4`})]}),w.jsx(`span`,{children:r})]}),i&&w.jsx(we,{it:i,tutup:()=>a(null)})]})}var A=new URL(`bakul-DlBhn8rw.webp`,import.meta.url).href,et=()=>w.jsx(`svg`,{className:`panah`,viewBox:`0 0 20 12`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.8`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:w.jsx(`path`,{d:`M1 6h17M13 1l5 5-5 5`})}),tt=({jenis:e=`utama`,panah:t=!0,children:n,...r})=>w.jsxs(`a`,{className:`tombol ${e}`,...r,children:[n,t&&w.jsx(et,{})]}),nt=({children:e,...t})=>w.jsxs(`a`,{className:`tautan`,...t,children:[e,w.jsx(et,{})]}),rt=({children:e,ikon:t=`hemat`})=>w.jsxs(`p`,{className:`lencana`,children:[w.jsx(lt,{n:t}),e]}),it=({judul:e,label:t,children:n,id:r})=>w.jsxs(`div`,{className:`kepala-bagian`,children:[t&&w.jsx(`p`,{className:`label`,children:t}),w.jsx(`h2`,{id:r,children:e}),n&&w.jsx(`p`,{className:`pembuka-teks`,children:n})]});function at({d:e,menu:t,ajakan:n,artikel:r}){let{nama:i}=e,a=C.useRef(null),o=C.useRef(null),[s,c]=C.useState(!1);C.useEffect(()=>{let e=matchMedia(`(min-width: 941px)`),t=()=>e.matches&&a.current?.close(),n=()=>c(scrollY>12),r=e=>{(e.key===`Escape`||e.type===`click`&&!o.current?.contains(e.target))&&o.current?.removeAttribute(`open`)};return n(),e.addEventListener(`change`,t),addEventListener(`scroll`,n,{passive:!0}),addEventListener(`click`,r),addEventListener(`keydown`,r),()=>{e.removeEventListener(`change`,t),removeEventListener(`scroll`,n),removeEventListener(`click`,r),removeEventListener(`keydown`,r)}},[]);let l=()=>a.current.close(),u=Object.entries(h).map(([e,t])=>w.jsxs(`a`,{href:g(t),"aria-current":t.nama===i?`page`:void 0,children:[w.jsx(lt,{n:e}),t.nama]},e));return w.jsxs(`header`,{className:`navbar${s?` turun`:``}${i===`ChefGenie`?``:` padat`}`,children:[w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`a`,{className:`merek`,href:`#awal`,children:[w.jsx(ee,{}),i===`ChefGenie`?i:w.jsxs(`span`,{children:[i,w.jsx(`small`,{children:`oleh ChefGenie`})]})]}),w.jsxs(`nav`,{"aria-label":`Navigasi utama`,children:[w.jsx(`a`,{href:`#awal`,className:r?void 0:`kini`,children:`Beranda`}),w.jsxs(`details`,{ref:o,children:[w.jsx(`summary`,{children:`Layanan`}),w.jsx(`div`,{className:`menu-layanan`,children:u})]}),t.map(([e,t])=>w.jsx(`a`,{href:e,children:t},e))]}),w.jsx(k,{d:e,artikel:r}),w.jsx(tt,{href:n[0],children:n[1]}),w.jsx(`button`,{className:`buka-laci`,type:`button`,onClick:()=>a.current.showModal(),children:`Menu`})]}),w.jsx(`dialog`,{ref:a,className:`laci`,"aria-label":`Menu`,onClick:e=>e.target===a.current&&l(),children:w.jsxs(`div`,{children:[w.jsx(`button`,{type:`button`,className:`tutup-laci`,onClick:l,children:`Tutup`}),w.jsxs(`nav`,{"aria-label":`Navigasi seluler`,children:[t.map(([e,t])=>w.jsx(`a`,{href:e,onClick:l,children:t},e)),w.jsx(`div`,{className:`laci-layanan`,children:u})]}),w.jsx(tt,{href:n[0],onClick:l,children:n[1]})]})})]})}var ot=({judul:e,teks:t,d:n})=>w.jsx(`section`,{className:`ajakan`,id:`ajakan`,"aria-labelledby":`j-ajakan`,children:w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`spanduk`,children:[w.jsx(`img`,{src:A,alt:``,width:`786`,height:`468`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-ajakan`,children:e}),w.jsx(`p`,{children:t}),w.jsx(`p`,{className:`kecil`,children:`Kiriman lewat GitHub bersifat publik dan memerlukan akun.`})]}),w.jsx(tt,{jenis:`emas`,href:v(n),children:`Ikut Membangun`})]})})}),st=({d:e})=>w.jsxs(`footer`,{children:[w.jsxs(`div`,{className:`wadah footer-isi`,children:[w.jsxs(`a`,{className:`merek`,href:e===b?`#awal`:g(b),children:[w.jsx(ee,{}),`ChefGenie`]}),w.jsxs(`nav`,{"aria-label":`Tautan bawah`,children:[e!==b&&w.jsx(`a`,{href:g(b),children:`Beranda ChefGenie`}),w.jsxs(`a`,{href:_(e),children:[`Dokumen `,e.nama]}),w.jsx(`a`,{href:`https://github.com/Coding-Skuy`,children:`Coding Skuy di GitHub`})]})]}),w.jsx(`div`,{className:`wadah`,children:w.jsx(`p`,{className:`kaki`,children:`© 2026 ChefGenie. Semua layanan masih dalam tahap persiapan.`})})]}),ct={hemat:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 21C5 17 5 9 12 3c7 6 7 14 0 18Z`}),w.jsx(`path`,{d:`M12 21V10M12 15l3-3`})]}),jabat:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M2 7l4-2 5 2 3-1.5 4 1L22 6M2 15l3 1 4 4c1 1 2.5 0 2.5-1 1 1 2.7.5 2.7-1 1.5.6 2.6-.4 2.4-1.7 1.4.2 2.200-1.3 1.4-2.3L13 9.5l-3 2.3c-1.4 1-3-.6-2-2L11 7M22 15l-3.5 1`})}),daur:w.jsx(w.Fragment,{children:w.jsx(`path`,{d:`M8 7l3-4.5h2L16 7M14 7.5l2.5-.2L17 5M18.5 10.5l3 5-1 2.5h-6M16.5 16l-2 2 2 2M10 18H3.5l-1-2.5 3-5M3.3 11.5l2.4-1 1 2.5`})}),perisai:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M12 2.5l8 3v6c0 5-3.3 8.3-8 10-4.7-1.7-8-5-8-10v-6z`}),w.jsx(`path`,{d:`M8.5 12l2.5 2.5 4.5-5`})]}),harga:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 12V4h8l10 10-8 8z`}),w.jsx(`circle`,{cx:`7.5`,cy:`8.5`,r:`1.5`}),w.jsx(`path`,{d:`M11 14l3-3`})]}),lumbung:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 10h18l-2 10H5z`}),w.jsx(`path`,{d:`M8 10C6 5 9 3 12 3c0 4 0 5-1 7M13 10c0-4 2-6 6-5 0 3-2 5-4 5M4 15h16`})]}),pasaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M4 11v9h16v-9`}),w.jsx(`path`,{d:`M4 4h16l2 5a3.3 3.3 0 0 1-6.7 0 3.3 3.3 0 0 1-6.6 0A3.3 3.3 0 0 1 2 9z`})]}),titipo:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 5h3l2 10h12l2-7H6`}),w.jsx(`circle`,{cx:`9`,cy:`19`,r:`1.8`}),w.jsx(`circle`,{cx:`17`,cy:`19`,r:`1.8`})]}),pedaree:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M7 3h10v3H7zM6 9c0-2 1-3 2-3h8c1 0 2 1 2 3v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z`}),w.jsx(`path`,{d:`M6 13h12`})]}),pawonee:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M2 11h16c0 6-3 9-8 9s-8-3-8-9zM18 12l4-3`}),w.jsx(`path`,{d:`M7 7c-1-2 1-2 0-4M12 7c-1-2 1-2 0-4`})]}),titeny:w.jsxs(w.Fragment,{children:[w.jsx(`path`,{d:`M3 3v18h18`}),w.jsx(`path`,{d:`M7 15l4-5 4 3 5-7`})]})},lt=({n:e})=>w.jsx(`svg`,{className:`ikon`,viewBox:`0 0 24 24`,fill:`none`,stroke:`currentColor`,strokeWidth:`1.7`,strokeLinecap:`round`,strokeLinejoin:`round`,"aria-hidden":`true`,children:ct[e]}),ut=[{judul:`Pedagang sayur berangkat tanpa tahu apa yang akan dibeli`,ringkas:`Pembeli takut kehabisan, pedagang takut tidak habis. Titip belanja bisa menjawab keduanya.`,kategori:`Cerita Pedagang`,tanggal:`2026-12-23`,urut:`1`,draf:!1,id:`pedagang-keliling-berangkat-tanpa-tahu-pesanan`,situs:`titipo`,menit:5,html:`<p>Hari masih gelap ketika pedagang sayur keliling harus memutuskan isi gerobaknya. Berapa ikat kangkung? Perlu bawa tempe lebih banyak? Ia menebak dari pengalaman kemarin, membayar belanjaannya, lalu berangkat.</p>
+<p>Beberapa jam kemudian, di rumah, pembelinya juga menebak. Bayamnya masih ada atau sudah diambil tetangga? Kalau habis, menu hari itu ikut berubah.</p>
+<p>Dua orang ini sebenarnya memegang jawaban yang dicari satu sama lain. Mereka hanya belum sempat saling bertanya.</p>
+<h2>Apa saja yang ditebak pedagang</h2>
+<p>Pedagang yang sudah lama berkeliling punya ingatan yang baik. Ia tahu rumah mana yang sering membeli tahu dan gang mana yang ramai di akhir pekan. Tebakannya sering tepat. Namun, ada banyak hal yang bisa mengubah belanja orang dalam semalam:</p>
+<ul>
+<li><strong>Hujan pagi.</strong> Orang malas keluar, sementara sayur daun tetap layu.</li>
+<li><strong>Tanggal tua.</strong> Pembeli beralih dari ikan ke tempe, atau membeli setengah dari biasanya.</li>
+<li><strong>Hajatan di gang sebelah.</strong> Beberapa rumah tidak memasak karena mendapat nasi kotak.</li>
+<li><strong>Libur sekolah.</strong> Sebagian keluarga pulang kampung, sebagian lagi justru memasak lebih banyak.</li>
+<li><strong>Harga yang tiba-tiba naik.</strong> Cabai yang kemarin dibeli seperempat kilo, hari ini cukup satu ons.</li>
+</ul>
+<p>Tidak satu pun dari hal ini terlihat dari pasar saat ia kulakan.</p>
+<h2>Berapa harga satu tebakan yang meleset</h2>
+<p>Mari kita hitung dengan angka contoh. Seikat kangkung dibeli Rp2.000 dan dijual Rp3.000. Untungnya Rp1.000 per ikat. Hari itu ada 20 ikat yang benar-benar dicari pembeli.</p>
+<table>
+<thead>
+<tr>
+<th>Kangkung yang dibawa</th>
+<th>Yang terjual</th>
+<th>Hasil setelah modal</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>15 ikat</td>
+<td>15 ikat</td>
+<td>Rp15.000</td>
+</tr>
+<tr>
+<td>20 ikat</td>
+<td>20 ikat</td>
+<td>Rp20.000</td>
+</tr>
+<tr>
+<td>30 ikat</td>
+<td>20 ikat</td>
+<td>Rp0</td>
+</tr>
+</tbody></table>
+<p>Baris terakhir perlu dilihat pelan-pelan. Modal 30 ikat adalah Rp60.000. Uang dari 20 ikat yang laku juga Rp60.000. Pedagang itu sudah berkeliling sejak pagi, melayani semua pembeli, dan dari kangkung ia tidak mendapat apa-apa. Itu pun belum dikurangi bensin.</p>
+<p>Membawa terlalu sedikit memang tidak langsung merugikan. Dengan 15 ikat, ia masih untung Rp15.000. Akan tetapi, ada lima ikat yang dicari orang dan tidak ada. Pembeli yang dua atau tiga kali kecewa bisa mulai belanja di tempat lain.</p>
+<p>Dari hitungan ini terlihat mengapa banyak pedagang memilih membawa sedikit. Pada barang yang cepat layu, satu ikat yang tersisa menghapus untung dari dua ikat yang laku.</p>
+<h2>Kalau sebagian pembeli memberi tahu lebih dulu</h2>
+<p>Sekarang bayangkan, dengan angka contoh yang sama, pembeli sudah menitip 12 ikat pada malam sebelumnya. Yang perlu ditebak pedagang tinggal sisanya, sekitar delapan ikat. Kalau tebakannya untuk bagian itu meleset separuh, yang tersisa hanya empat ikat, dan kerugiannya Rp8.000.</p>
+<p>Jadi titipan tidak harus mencakup semua barang. Separuh saja sudah mengecilkan bagian yang harus ditebak. Pembeli yang suka memilih sendiri di depan gerobak tetap bisa melakukannya.</p>
 <blockquote>
-<p>Yang dititipkan bukan hanya belanjaan, tetapi juga kepercayaan.</p>
+<p>Setiap titipan yang jelas mengurangi satu tebakan di pasar dan satu kekhawatiran di dapur.</p>
 </blockquote>
-<h2>Mengapa pedagangnya harus dipilih sendiri</h2>
-<p>Belanja harian menyangkut selera dan rasa percaya. Ada pedagang yang hafal tingkat kematangan tomat kesukaan pelanggannya. Hubungan seperti ini yang ingin kami jaga.</p>
-<p>Karena itu, TitipO dirancang agar pembeli memilih sendiri pedagangnya. Teknologi membantu mencatat dan mengingatkan, tetapi tidak pernah memesan tanpa persetujuan pembeli.</p>
+<h2>Titipan yang justru merepotkan</h2>
+<p>Menitip belanja sudah lama dilakukan orang, entah dengan pesan langsung atau lewat WhatsApp. Caranya sederhana, tetapi beberapa kebiasaan bisa membuatnya berantakan.</p>
+<p><strong>Pesan datang terlalu malam.</strong> Pesan yang masuk saat pedagang sudah tidur baru terbaca di tengah jalan, sesudah kulakan selesai. Sepakati satu jam batas yang masuk akal bagi keduanya.</p>
+<p><strong>Isinya tidak jelas.</strong> &quot;Sayur sop, ya, seperti biasa&quot; mudah dipahami oleh pedagang yang hafal kebiasaan Anda. Pada hari ia digantikan saudaranya, pesan itu menjadi teka-teki. Tulis nama barang dan jumlahnya.</p>
+<p><strong>Barang sudah disiapkan, lalu batal.</strong> Bagi pembeli, batal berarti satu pesan singkat. Bagi pedagang, barangnya sudah dibayar. Kalau terpaksa batal, kabari sebelum jam ia berangkat ke pasar.</p>
+<p><strong>Pesanan tercecer di banyak tempat.</strong> Satu dari WhatsApp, satu dititipkan lewat tetangga, satu lagi diucapkan sambil lewat. Semakin banyak pelanggan, semakin besar kemungkinan ada yang lupa. Memindahkan semuanya ke satu buku setiap malam sangat membantu.</p>
+<p><strong>Harga berubah tanpa kabar.</strong> Pembeli menyangka cabainya masih seharga kemarin. Akan lebih enak bila sejak awal disepakati: kalau harga naik jauh, apakah tetap dibelikan, dikurangi, atau dibatalkan?</p>
+<h2>Mulai dari tiga barang</h2>
+<p>Anda tidak perlu menunggu aplikasi apa pun untuk mencobanya. Kalau Anda pembeli, pilih tiga barang yang hampir pasti Anda beli minggu ini, misalnya tempe, bayam, dan telur. Titipkan malam sebelumnya selama seminggu, lalu lihat apakah pagi Anda terasa lebih ringan.</p>
+<p>Kalau Anda pedagang, mulailah dari lima pelanggan yang paling teratur. Tanyakan kebutuhan mereka saat bertemu pagi ini untuk besok. Catat, kelompokkan per barang, dan bawa catatan itu ke pasar. Sesudah seminggu, bandingkan sisa dagangan Anda dengan minggu sebelumnya. Lima orang sudah cukup untuk mengetahui apakah cara ini cocok dengan rute Anda.</p>
+<p>Ada hari ketika titipan tidak bisa dipenuhi. Barang di pasar kosong, atau mutunya jelek. Pedagang yang mengabari lebih awal, &quot;Bayamnya kurang bagus, saya ganti kangkung, mau?&quot;, biasanya tetap dipercaya. Pembeli masih punya waktu untuk mengubah menu.</p>
+<h2>Mengapa pedagangnya dipilih sendiri</h2>
+<p>Belanja harian menyangkut selera dan rasa percaya. Ada pedagang yang hafal tingkat kematangan tomat kesukaan pelanggannya. Ada yang tahu rumah mana punya bayi, lalu tidak membunyikan klakson di depannya. Pengetahuan kecil seperti ini tumbuh dari pertemuan yang berulang, dan akan hilang kalau setiap hari yang datang orang yang berbeda.</p>
+<p>Karena itu, TitipO kami rancang agar pembeli memilih sendiri pedagangnya. Teknologi membantu mencatat dan menyarankan, tetapi tidak pernah memesan atas nama Anda.</p>
 <h2>Yang sedang kami siapkan</h2>
-<p>Pada tahap awal, titipan ditulis paling lambat pukul 20.00 dan diantar keesokan paginya. Barangnya berasal dari Lumbung. TitipO belum dibuka untuk umum, jadi rencana ini masih bisa berubah.</p>
-<p>Bagaimana cara Anda menitip belanja selama ini? Ceritanya akan membantu kami.</p>
+<p>Pada tahap awal, titipan ditulis paling lambat pukul 20.00, lalu diantar keesokan paginya antara pukul 06.00 dan 08.00. Barangnya berasal dari Lumbung, dan pedagangnya berada di sekitar rumah pembeli. Setiap pedagang diperiksa dulu sebelum bisa menerima titipan.</p>
+<p>TitipO belum dibuka untuk umum, jadi rencana ini masih bisa berubah. Kami juga belum punya hasil yang bisa ditunjukkan. Bagaimana cara Anda menitip belanja selama ini, dan bagian mana yang paling sering kacau? Cerita Anda akan membantu kami merancangnya.</p>
+`},{judul:`Sehari bersama pedagang sayur keliling, dari pasar ke gang`,ringkas:`Dari kulakan dini hari sampai mengurus sisa dagangan, inilah kerja di balik gerobak sayur.`,kategori:`Cerita Pedagang`,tanggal:`2026-12-23`,urut:`2`,draf:!1,id:`sehari-bersama-pedagang-sayur-keliling`,situs:`titipo`,menit:5,html:`<p>Saat Anda mendengar teriakan &quot;Sayuuur!&quot; di depan pagar, hari kerja pedagangnya sudah berjalan beberapa jam. Bagian yang terlihat dari rumah hanya sebagian kecil: beberapa menit memilih kangkung, menawar sedikit, lalu gerobaknya pindah ke gang berikutnya.</p>
+<p>Tulisan ini mengikuti satu hari kerja pedagang sayur keliling dari awal sampai akhir. Ini gambaran umum yang kami susun dari kebiasaan yang lazim dikenal. Tidak ada tokoh nyata di dalamnya, dan kami belum mewawancarai siapa pun untuk tulisan ini. Jamnya hanya perkiraan. Di tempat Anda, urutannya bisa berbeda.</p>
+<h2>Dini hari: berbelanja sebelum orang bangun</h2>
+<p>Kulakan berarti membeli dagangan untuk dijual lagi. Pedagang keliling biasanya melakukannya saat hari masih gelap, karena sayur harus sudah sampai di depan rumah sebelum orang mulai memasak.</p>
+<p>Di pasar, ia mengambil banyak keputusan dalam waktu singkat:</p>
+<ul>
+<li>Bayam hari ini bagus, tetapi harganya naik. Tetap diambil atau dikurangi?</li>
+<li>Tomatnya sudah merah semua. Laku hari ini, tetapi bagaimana kalau tersisa?</li>
+<li>Lapak langganan kehabisan tempe. Cari di lapak lain atau berangkat tanpa tempe?</li>
+</ul>
+<p>Banyak pedagang punya lapak langganan sendiri. Hubungan itu berguna saat barang sedang sulit, dan kadang memungkinkan pembayaran ditunda. Jadi pedagang yang Anda panggil langganan juga menjadi pelanggan bagi orang lain.</p>
+<p>Uang yang dibelanjakan di sini umumnya berasal dari hasil jualan kemarin. Kalau kemarin sepi, pilihan pagi ini ikut menyempit.</p>
+<h2>Menjelang subuh: menata dan membagi</h2>
+<p>Barang dari pasar datang dalam ukuran besar. Cabai dibeli kiloan, lalu dibungkus kecil-kecil. Sayur sop dirakit dari wortel, kol, kentang, dan daun bawang. Bumbu dapur dibagi ke plastik kecil supaya bisa dijual dengan harga receh.</p>
+<p>Pekerjaan ini jarang diperhitungkan orang. Padahal, bagi pembeli, di situlah letak kemudahannya. Anda bisa membeli bumbu untuk sekali masak tanpa harus membeli sekilo.</p>
+<p>Menata gerobak atau keranjang motor juga ada caranya. Barang berat seperti kentang dan labu di bawah. Tahu di tempat yang tidak terguncang. Sayur daun di atas atau digantung, dijauhkan dari ikan. Kalau urutannya salah, tomat sudah penyok sebelum sampai ke pembeli pertama.</p>
+<h2>Pagi: berpacu dengan jam memasak</h2>
+<p>Inilah waktu yang paling menentukan. Sebagian besar pembeli ingin berbelanja sebelum memasak, dan jam memasak mereka hampir bersamaan. Pedagang tidak bisa berada di semua gang sekaligus, sehingga rutenya menjadi penting.</p>
+<p>Gang yang didatangi lebih awal mendapat pilihan lengkap. Gang terakhir mendapat sisanya. Kalau di gang pertama ada yang membeli banyak, orang di ujung rute tidak akan tahu mengapa bayam habis.</p>
+<p>Di setiap tempat berhenti, ia mengerjakan beberapa hal sekaligus: menimbang, menghitung, mencari kembalian, menjawab &quot;ada daun salam?&quot;, dan mengingat siapa yang belum membayar kemarin. Sambil itu, ia juga mengobrol. Obrolan ini kelihatannya sepele, tetapi dari sana ia tahu siapa yang akan punya acara dan siapa yang sedang pulang kampung.</p>
+<blockquote>
+<p>Dari jendela rumah terlihat gerobak yang lewat, sedangkan di baliknya ada belasan keputusan yang sudah dibayar lebih dulu.</p>
+</blockquote>
+<h3>Tawar-menawar dari sisi pedagang</h3>
+<p>Bagi pembeli, meminta potongan Rp1.000 terasa kecil. Coba kita lihat dengan angka contoh. Seikat sayur dibeli Rp3.000 dan dijual Rp4.000. Untungnya Rp1.000. Potongan Rp1.000 berarti sayur itu dijual tanpa untung sama sekali.</p>
+<p>Ini tidak berarti menawar itu salah. Tawar-menawar bagian dari belanja di banyak tempat, dan pedagang pun menyiapkan ruang untuknya. Menawar biasanya lebih ringan bagi pedagang bila Anda membeli beberapa barang sekaligus, atau mengambil barang yang memang harus segera habis.</p>
+<h2>Menjelang siang: harga mulai turun</h2>
+<p>Setelah jam memasak lewat, pembeli berkurang dan matahari meninggi. Sayur daun mulai lemas. Di titik ini pedagang memilih: terus berkeliling dengan peluang kecil, atau pulang dengan sisa.</p>
+<p>Banyak yang menurunkan harga, menggabungkan dua ikat menjadi satu harga, atau memberi tambahan kepada pembeli terakhir. Kalau Anda berencana memasak siang atau sore itu juga, ini waktu yang baik untuk membeli. Sayurnya mungkin kurang cantik, tetapi masih baik selama tidak berlendir atau berbau.</p>
+<p>Ada juga pedagang yang menolak menurunkan harga terlalu cepat. Alasannya masuk akal. Kalau setiap hari harga turun pada jam yang sama, pelanggan pagi akan ikut menunggu.</p>
+<h2>Siang: nasib sisa dagangan</h2>
+<p>Sisa dagangan tidak semuanya sama. Pedagang biasanya memilahnya menurut seberapa lama barang itu bertahan.</p>
+<table>
+<thead>
+<tr>
+<th>Jenis sisa</th>
+<th>Contoh</th>
+<th>Yang biasa dilakukan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Tahan beberapa hari</td>
+<td>bawang, kentang, labu</td>
+<td>disimpan untuk besok</td>
+</tr>
+<tr>
+<td>Harus cepat laku</td>
+<td>tomat matang, buncis</td>
+<td>dijual lebih dulu besok pagi</td>
+</tr>
+<tr>
+<td>Tidak menunggu besok</td>
+<td>bayam, kangkung</td>
+<td>dimasak sendiri, dibagi, atau dibuang</td>
+</tr>
+</tbody></table>
+<p>Baris terakhir paling terasa. Seikat bayam yang dibuang adalah uang yang sudah dibayarkan di pasar. Kalau dimasak sendiri, setidaknya ada gunanya, walaupun modalnya tidak kembali.</p>
+<h2>Sore: menghitung dan bersiap lagi</h2>
+<p>Sesudah beristirahat, masih ada pekerjaan. Uang dihitung dan modal besok disisihkan. Yang berutang dicatat, atau diingat-ingat bila tidak sempat menulis. Gerobak dibersihkan, motor diperiksa, plastik ditambah.</p>
+<p>Pesan pelanggan juga mulai masuk. &quot;Besok bawakan ikan, ya.&quot; Pesan seperti ini sangat berharga, karena menjadi satu-satunya kepastian yang ia pegang saat ke pasar beberapa jam lagi. Kemudian ia tidur lebih awal daripada kebanyakan orang.</p>
+<h2>Hal kecil yang bisa dilakukan pembeli</h2>
+<p>Anda tidak perlu mengubah kebiasaan belanja. Beberapa hal ini sudah meringankan:</p>
+<ol>
+<li><strong>Siapkan uang pas atau pecahan kecil,</strong> terutama kalau Anda pembeli pertama.</li>
+<li><strong>Beri tahu kebutuhan besok saat bertemu hari ini.</strong> Satu kalimat saja cukup.</li>
+<li><strong>Kabari kalau akan pergi beberapa hari,</strong> supaya ia tidak membawakan barang Anda.</li>
+<li><strong>Pilih dengan tangan bersih dan jangan menekan-nekan tomat.</strong> Buah yang memar sulit dijual ke orang berikutnya.</li>
+<li><strong>Sampaikan keluhan langsung kepadanya.</strong> Kalau tempe kemarin asam, ia perlu tahu agar bisa menegur pemasoknya.</li>
+</ol>
+<h2>Bagian yang ingin kami bantu</h2>
+<p>Dari seluruh hari itu, TitipO dirancang untuk menolong satu bagian: saat pedagang harus berbelanja tanpa tahu pesanan. Pembeli menulis titipan malam sebelumnya kepada pedagang yang mereka pilih, dan pedagang berangkat dengan daftar yang pasti. Pada tahap awal, barangnya berasal dari Lumbung.</p>
+<p>Layanan ini masih kami siapkan dan belum dibuka. Kalau Anda pedagang keliling dan hari kerja Anda berbeda dari gambaran di atas, koreksi Anda sangat kami perlukan. Kami lebih suka dibetulkan sekarang daripada membangun sesuatu yang tidak cocok dengan jalan yang Anda lalui setiap pagi.</p>
+`},{judul:`Daftar belanja mingguan untuk belanja di pedagang keliling`,ringkas:`Contoh menu, jumlah belanja untuk empat orang, dan cara menulis titipan yang tidak membingungkan.`,kategori:`Cerita Dapur`,tanggal:`2026-12-23`,urut:`3`,draf:!1,id:`daftar-belanja-mingguan-di-pedagang-keliling`,situs:`titipo`,menit:5,html:`<p>Gerobak sayur berhenti di depan rumah, dan Anda keluar tanpa rencana. Wortel terlihat bagus, jadi diambil. Kangkung juga. Sampai di dapur, ternyata wortel kemarin masih ada, sedangkan bawang merah tinggal dua siung.</p>
+<p>Daftar mingguan mencegah hal seperti itu. Daftar ini berbeda dari daftar belanja ke swalayan, karena pedagang keliling datang hampir setiap hari. Anda tidak perlu membeli semuanya sekaligus. Yang direncanakan seminggu adalah menunya, sedangkan belanjanya dibagi beberapa kali.</p>
+<h2>Langkah 1: periksa dapur dulu</h2>
+<p>Sediakan lima menit, misalnya pada Minggu sore. Lihat tiga tempat: laci sayur, wadah bumbu, dan rak telur. Tulis apa yang masih ada, terutama yang harus segera dimasak.</p>
+<p>Bahan sisa ini menjadi menu pertama minggu depan. Kalau masih ada setengah kol, rencanakan sop hari Senin. Dengan begitu daftar Anda dimulai dari yang sudah dibayar.</p>
+<h2>Langkah 2: tulis menu kasar</h2>
+<p>Menu tidak perlu rinci. Cukup satu sayur dan satu lauk untuk setiap hari. Berikut contoh untuk keluarga berisi dua orang dewasa dan dua anak.</p>
+<table>
+<thead>
+<tr>
+<th>Hari</th>
+<th>Sayur</th>
+<th>Lauk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Senin</td>
+<td>bening bayam</td>
+<td>tempe goreng</td>
+</tr>
+<tr>
+<td>Selasa</td>
+<td>sop wortel dan kol</td>
+<td>tahu goreng</td>
+</tr>
+<tr>
+<td>Rabu</td>
+<td>tumis kangkung</td>
+<td>ikan goreng</td>
+</tr>
+<tr>
+<td>Kamis</td>
+<td>tumis buncis</td>
+<td>telur dadar</td>
+</tr>
+<tr>
+<td>Jumat</td>
+<td>sawi bening</td>
+<td>pepes ikan</td>
+</tr>
+<tr>
+<td>Sabtu</td>
+<td>balado terong</td>
+<td>tempe bacem</td>
+</tr>
+<tr>
+<td>Minggu</td>
+<td>capcay sisa sayur</td>
+<td>telur ceplok</td>
+</tr>
+</tbody></table>
+<p>Perhatikan susunannya. Bayam dan kangkung dimasak pada hari dibeli karena cepat layu. Ikan juga dimasak pada hari datangnya. Wortel dan kol lebih tahan, sehingga masih bisa dipakai lagi pada hari Minggu. Hari Minggu sengaja dijadikan hari menghabiskan sisa.</p>
+<h2>Langkah 3: ubah menu menjadi jumlah</h2>
+<p>Dari menu di atas, belanjanya dibagi tiga kali. Jumlah berikut adalah contoh, bukan patokan. Ukuran seikat bayam di setiap daerah berbeda, begitu juga selera makan setiap keluarga.</p>
+<p><strong>Senin, untuk dua hari</strong></p>
+<ul>
+<li>Bayam 2 ikat</li>
+<li>Tempe 1 papan</li>
+<li>Wortel 5 buah, dua di antaranya untuk hari Minggu</li>
+<li>Kol 1 butir kecil, separuhnya untuk hari Minggu</li>
+<li>Tahu 8 potong</li>
+<li>Daun bawang dan seledri 1 ikat</li>
+</ul>
+<p><strong>Rabu, untuk dua hari</strong></p>
+<ul>
+<li>Kangkung 2 ikat</li>
+<li>Ikan kembung 4 ekor, dibersihkan</li>
+<li>Buncis seperempat kilo</li>
+<li>Tomat 4 buah</li>
+</ul>
+<p><strong>Jumat, untuk tiga hari</strong></p>
+<ul>
+<li>Sawi 2 ikat</li>
+<li>Ikan 4 ekor ukuran sedang, dibersihkan</li>
+<li>Terong 3 buah</li>
+<li>Tempe 1 papan</li>
+<li>Daun pisang dan kemangi untuk pepes</li>
+</ul>
+<p><strong>Sekali seminggu, digabung dengan belanja Senin</strong></p>
+<ul>
+<li>Telur 10 butir: empat untuk Kamis, empat untuk Minggu, dua cadangan</li>
+<li>Bawang merah seperempat kilo</li>
+<li>Bawang putih 1 ons</li>
+<li>Cabai 1 ons, ditambah pada hari Jumat bila habis</li>
+</ul>
+<p>Setelah dua atau tiga minggu, Anda akan melihat polanya sendiri. Kalau buncis selalu tersisa, kurangi. Kalau tempe selalu kurang, tambah. Catatan dari dapur Anda lebih berguna daripada contoh mana pun, termasuk contoh ini.</p>
+<blockquote>
+<p>Rencanakan menunya untuk seminggu, tetapi belilah sayurnya untuk dua atau tiga hari saja.</p>
+</blockquote>
+<h2>Langkah 4: tulis titipan yang jelas</h2>
+<p>Banyak titipan salah karena pesannya hanya jelas bagi pengirimnya. Bandingkan dua pesan ini.</p>
+<p><strong>Pesan pertama:</strong> &quot;Bu, besok sayur sop sama ikan ya, yang biasa.&quot;</p>
+<p><strong>Pesan kedua:</strong> &quot;Bu, titip untuk Rabu pagi, rumah pagar hijau no. 12. Kangkung 2 ikat. Ikan kembung 4 ekor, dibersihkan. Buncis seperempat kilo. Tomat 4 buah, yang belum terlalu matang. Kalau kembung tidak ada, ganti tongkol paling banyak setengah kilo. Bayar tunai.&quot;</p>
+<p>Pesan kedua lebih panjang, tetapi pedagang tidak perlu bertanya balik saat tangannya sedang memilih ikan. Ada enam hal yang membuatnya lengkap:</p>
+<ol>
+<li><strong>Hari dan alamat.</strong> Penting kalau pedagang melayani banyak rumah.</li>
+<li><strong>Nama barang.</strong> &quot;Sayur hijau&quot; bisa berarti lima hal berbeda.</li>
+<li><strong>Jumlah dengan satuannya.</strong> Ikat, butir, papan, ons, atau kilo.</li>
+<li><strong>Keadaan yang diinginkan.</strong> Misalnya matang untuk hari ini atau untuk tiga hari lagi.</li>
+<li><strong>Pengganti.</strong> Sebutkan barangnya dan batas jumlahnya. Kalau tidak mau diganti, tulis &quot;kalau tidak ada, lewati saja&quot;.</li>
+<li><strong>Cara membayar.</strong></li>
+</ol>
+<h3>Memesan dengan jumlah uang</h3>
+<p>&quot;Cabai lima ribu&quot; adalah cara memesan yang lazim dan tidak salah. Belanja Anda tidak akan melebihi rencana. Hanya saja, saat harga cabai naik, isinya menyusut dan bisa kurang untuk memasak. Untuk bahan utama, lebih aman menyebut jumlah barang lalu memberi batas harga: &quot;Cabai 1 ons. Kalau lebih dari sepuluh ribu, setengah ons saja.&quot;</p>
+<h2>Menjaga belanja tetap sesuai uang</h2>
+<p>Tentukan batas belanja mingguan, lalu bagi menurut hari datangnya belanjaan. Dengan angka contoh, batas Rp300.000 bisa dibagi menjadi Rp130.000 untuk Senin karena ada telur dan bumbu, Rp70.000 untuk Rabu, dan Rp100.000 untuk Jumat.</p>
+<p>Kalau Senin ternyata habis Rp145.000, Anda sudah tahu ada Rp15.000 yang perlu dihemat dari dua belanja berikutnya. Ikan hari Jumat bisa diganti tahu, misalnya. Lebih mudah menyesuaikan di tengah minggu daripada terkejut di akhir.</p>
+<h2>Kesalahan yang sering terjadi</h2>
+<ul>
+<li><strong>Membeli sayur daun untuk seminggu.</strong> Pada hari keempat, sebagian besar sudah layu. Pilih sayur yang lebih tahan untuk akhir pekan.</li>
+<li><strong>Menu terlalu penuh.</strong> Selalu ada hari ketika Anda lelah, diundang makan, atau mendapat kiriman tetangga. Kosongkan satu hari.</li>
+<li><strong>Lupa menghitung bekal.</strong> Kalau dua orang membawa bekal, porsi memasak bertambah walaupun di meja makan hanya terlihat empat piring.</li>
+<li><strong>Daftar hanya ada di kepala.</strong> Tempel di pintu kulkas supaya anggota keluarga lain bisa menambah atau mencoret.</li>
+</ul>
+<h2>Kalau nanti memakai TitipO</h2>
+<p>TitipO sedang kami siapkan untuk urusan ini: memilih pedagang keliling yang Anda percaya, menulis daftar titipan, lalu menerimanya besok pagi. Pada tahap awal, barangnya terbatas pada yang tersedia di Lumbung, dan titipan ditutup pukul 20.00. Layanan ini belum dibuka.</p>
+<p>Sementara itu, selembar kertas dan nomor WhatsApp pedagang langganan sudah cukup. Coba dulu untuk satu minggu dengan tiga menu saja. Sisanya bisa menyusul setelah Anda menemukan irama yang pas di rumah.</p>
+`},{judul:`Mencatat pesanan, modal, dan untung harian di buku tulis`,ringkas:`Contoh lengkap satu hari jualan sayur, dari uang modal sampai untung yang sebenarnya.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`4`,draf:!1,id:`mencatat-modal-dan-untung-dengan-buku-tulis`,situs:`titipo`,menit:5,html:`<p>Dagangan hampir habis, laci penuh uang, tetapi besok pagi modal kulakan terasa pas-pasan. Ke mana untungnya? Banyak pedagang pernah mengalami ini. Penyebabnya sering sederhana: uang yang terlihat di laci belum tentu untung.</p>
+<p>Anda bisa mengetahuinya dengan buku tulis biasa dan waktu sekitar sepuluh menit setiap sore. Di bawah ini ada satu contoh hari jualan yang dihitung dari awal sampai akhir. Semua angkanya angka contoh. Ganti dengan angka Anda sendiri.</p>
+<h2>Siapkan tiga halaman</h2>
+<p>Bagi buku menjadi tiga bagian. Beri pembatas kertas supaya mudah dibuka.</p>
+<ol>
+<li><strong>Halaman pesanan:</strong> siapa menitip apa untuk besok.</li>
+<li><strong>Halaman harian:</strong> belanja, biaya, penjualan, dan sisa.</li>
+<li><strong>Halaman utang:</strong> siapa belum membayar dan berapa.</li>
+</ol>
+<p>Jangan mencampur ketiganya di satu halaman. Catatan utang yang terselip di antara belanja kangkung mudah sekali terlewat.</p>
+<h2>Halaman pesanan</h2>
+<p>Tulis per orang saat pesan masuk, lalu jumlahkan per barang sebelum tidur. Misalnya:</p>
+<ul>
+<li>Rumah pagar hijau: kangkung 2 ikat, tempe 1</li>
+<li>Warung pojok: tempe 5, tahu 4 bungkus</li>
+<li>Rumah no. 7: kangkung 3 ikat, cabai 1 bungkus</li>
+</ul>
+<p>Ringkasannya: kangkung 5 ikat, tempe 6, tahu 4 bungkus, cabai 1 bungkus. Ringkasan inilah yang dibawa ke pasar. Catatan per orang dipakai saat membagi barang. Beri tanda centang setelah barang diserahkan.</p>
+<h2>Halaman harian: catat belanja pagi</h2>
+<p>Tulis segera setelah selesai kulakan, sebelum lupa.</p>
+<table>
+<thead>
+<tr>
+<th>Barang</th>
+<th>Jumlah dan harga beli</th>
+<th>Total</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kangkung</td>
+<td>20 ikat x Rp2.000</td>
+<td>Rp40.000</td>
+</tr>
+<tr>
+<td>Bayam</td>
+<td>15 ikat x Rp2.000</td>
+<td>Rp30.000</td>
+</tr>
+<tr>
+<td>Tempe</td>
+<td>20 papan x Rp4.000</td>
+<td>Rp80.000</td>
+</tr>
+<tr>
+<td>Tahu</td>
+<td>15 bungkus x Rp4.000</td>
+<td>Rp60.000</td>
+</tr>
+<tr>
+<td>Cabai</td>
+<td>20 bungkus x Rp4.000</td>
+<td>Rp80.000</td>
+</tr>
+<tr>
+<td><strong>Jumlah</strong></td>
+<td></td>
+<td><strong>Rp290.000</strong></td>
+</tr>
+</tbody></table>
+<p>Cabai dibeli 2 kilo seharga Rp40.000 per kilo, lalu dibagi menjadi 20 bungkus. Jadi modal satu bungkus Rp4.000. Barang yang dibeli kiloan dan dijual kecil-kecil memang perlu dihitung per bungkus seperti ini. Tanpa itu, Anda tidak tahu berapa harga jual paling rendah yang masih aman.</p>
+<p>Lalu tulis biaya jalan hari itu:</p>
+<ul>
+<li>Bensin Rp20.000</li>
+<li>Plastik Rp5.000</li>
+<li>Parkir Rp3.000</li>
+<li><strong>Jumlah Rp28.000</strong></li>
+</ul>
+<h2>Catat penjualan sore hari</h2>
+<p>Anda tidak perlu menulis setiap transaksi. Hitung saja sisa barang di gerobak, lalu kurangi dari jumlah yang dibawa.</p>
+<table>
+<thead>
+<tr>
+<th>Barang</th>
+<th>Terjual x harga jual</th>
+<th>Hasil</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Kangkung</td>
+<td>18 x Rp3.000</td>
+<td>Rp54.000</td>
+</tr>
+<tr>
+<td>Bayam</td>
+<td>12 x Rp3.000</td>
+<td>Rp36.000</td>
+</tr>
+<tr>
+<td>Tempe</td>
+<td>20 x Rp5.000</td>
+<td>Rp100.000</td>
+</tr>
+<tr>
+<td>Tahu</td>
+<td>13 x Rp5.000</td>
+<td>Rp65.000</td>
+</tr>
+<tr>
+<td>Cabai</td>
+<td>18 x Rp5.000</td>
+<td>Rp90.000</td>
+</tr>
+<tr>
+<td><strong>Jumlah</strong></td>
+<td></td>
+<td><strong>Rp345.000</strong></td>
+</tr>
+</tbody></table>
+<p>Dari jumlah itu, Rp25.000 belum dibayar oleh warung pojok. Jadi uang yang benar-benar diterima Rp320.000. Tulis Rp25.000 tadi di halaman utang.</p>
+<h2>Hitung untung yang sebenarnya</h2>
+<p>Mulai dari pengurangan yang mudah:</p>
+<p>Rp345.000 - Rp290.000 - Rp28.000 = <strong>Rp27.000</strong></p>
+<p>Akan tetapi, masih ada dua bungkus cabai yang bisa dijual besok. Modalnya 2 x Rp4.000 = Rp8.000. Nilai ini belum hilang, jadi ditambahkan kembali:</p>
+<p>Rp27.000 + Rp8.000 = <strong>Rp35.000</strong></p>
+<p>Itulah untung hari itu. Bagaimana dengan sisa lainnya? Dua ikat kangkung, tiga ikat bayam, dan dua bungkus tahu tidak akan dijual besok. Modalnya Rp4.000 + Rp6.000 + Rp8.000 = Rp18.000. Jumlah ini memang rugi, dan sudah ikut terhitung karena tidak ditambahkan kembali.</p>
+<blockquote>
+<p>Uang di laci menunjukkan apa yang Anda pegang, sedangkan catatan menunjukkan apa yang Anda hasilkan.</p>
+</blockquote>
+<h2>Mengapa untung Rp35.000 tidak terasa di tangan</h2>
+<p>Sekarang cocokkan dengan laci. Misalkan pagi tadi ada Rp50.000 untuk kembalian. Belanja pasar dibayar dari dompet modal, sedangkan biaya jalan diambil dari laci.</p>
+<ul>
+<li>Uang kembalian awal: Rp50.000</li>
+<li>Ditambah penjualan tunai: Rp320.000</li>
+<li>Dikurangi biaya jalan: Rp28.000</li>
+<li><strong>Isi laci sore hari: Rp342.000</strong></li>
+</ul>
+<p>Sisihkan Rp290.000 untuk mengganti modal dan Rp50.000 untuk kembalian besok. Yang tersisa hanya <strong>Rp2.000</strong>.</p>
+<p>Untungnya tetap Rp35.000. Sebanyak Rp25.000 masih berupa utang warung pojok, dan Rp8.000 masih berupa cabai. Kalau Rp2.000, Rp25.000, dan Rp8.000 dijumlahkan, hasilnya kembali Rp35.000.</p>
+<p>Di sinilah catatan paling berguna. Seandainya sore itu Anda mengambil Rp35.000 dari laci untuk belanja rumah, modal besok akan berkurang Rp33.000. Kalau terjadi berulang, modal menipis pelan-pelan tanpa ada satu hari pun yang terasa rugi.</p>
+<h2>Saat utang dibayar</h2>
+<p>Besoknya warung pojok membayar Rp25.000. Uang di laci bertambah, tetapi jangan dicatat sebagai penjualan baru, sebab sudah dihitung kemarin. Tulis &quot;utang dibayar&quot; dan coret di halaman utang, lengkap dengan tanggalnya.</p>
+<p>Begitu juga dua bungkus cabai yang tersisa. Saat terjual besok, hasilnya masuk penjualan, dan modalnya Rp8.000 ikut dihitung sebagai modal hari itu.</p>
+<h2>Lihat seminggu, jangan sehari</h2>
+<p>Satu hari sepi belum berarti apa-apa. Kumpulkan enam hari, misalnya:</p>
+<p>Rp35.000, Rp20.000, Rp50.000, rugi Rp10.000, Rp45.000, Rp40.000</p>
+<p>Jumlahnya Rp180.000, atau rata-rata Rp30.000 sehari. Dari catatan ini Anda bisa bertanya lebih jauh. Hari apa yang rugi? Apakah karena hujan, atau karena membawa terlalu banyak bayam? Barang apa yang tersisa tiga kali dalam seminggu?</p>
+<p>Bayam pada contoh tadi patut diperhatikan. Yang laku 12 ikat memberi untung Rp12.000, sedangkan tiga ikat yang tersisa menghabiskan modal Rp6.000. Separuh untungnya hilang. Kalau polanya sama beberapa hari, kurangi bawaannya.</p>
+<p>Angka rata-rata juga membantu menentukan uang yang boleh diambil untuk rumah. Ambil dalam jumlah tetap, dan usahakan di bawah rata-rata untung. Selisihnya menjadi cadangan untuk hari hujan atau ban bocor.</p>
+<h2>Yang sering membuat catatan berhenti</h2>
+<ul>
+<li><strong>Ingin terlalu lengkap.</strong> Mulailah dari belanja, biaya, dan uang masuk. Rincian per barang bisa menyusul.</li>
+<li><strong>Bolong sehari lalu menyerah.</strong> Lewati saja hari yang kosong dan lanjutkan hari ini.</li>
+<li><strong>Dagangan yang dimakan sendiri tidak ditulis.</strong> Tempe yang dimasak di rumah tetap memakai modal. Catat sebagai belanja rumah.</li>
+<li><strong>Tenaga sendiri dianggap gratis.</strong> Bandingkan untung dengan jam kerja Anda, supaya tahu apakah rute itu masih layak.</li>
+</ul>
+<h2>Tentang TitipO</h2>
+<p>TitipO sedang kami siapkan agar titipan pembeli sampai ke pedagang sebagai daftar yang jelas sebelum berangkat. Layanannya belum dibuka, dan buku tulis Anda tetap berguna, sekarang maupun nanti.</p>
+<p>Nanti sore, coba tulis tiga angka dulu: belanja, biaya, dan uang masuk. Besok tambahkan sisa barang. Dalam seminggu, Anda sudah punya gambaran yang tidak bisa diberikan oleh isi laci.</p>
+`},{judul:`Memilih sayur, ikan, tahu, dan tempe segar di gerobak`,ringkas:`Yang perlu dilihat, dicium, dan ditanyakan saat pedagang datang, serta cara mengurusnya di rumah.`,kategori:`Edukasi`,tanggal:`2026-12-23`,urut:`5`,draf:!1,id:`memilih-sayur-ikan-tahu-tempe-segar`,situs:`titipo`,menit:5,html:`<p>Di depan gerobak, waktu Anda tidak banyak. Tetangga sudah menunggu giliran, pedagang masih harus ke gang berikutnya, dan kompor mungkin sudah menyala. Karena itu ada baiknya tahu apa yang perlu diperiksa untuk setiap bahan, supaya beberapa detik saja sudah cukup.</p>
+<p>Urutan belanjanya juga berpengaruh. Pilih sayur dan bumbu dulu, lalu tahu dan tempe, dan ikan paling akhir. Dengan begitu ikan tidak terlalu lama menunggu di luar pendingin.</p>
+<h2>Sayur daun: lihat batang dan daun terdalam</h2>
+<p>Bayam, kangkung, dan sawi paling cepat berubah. Permukaannya bisa tampak segar karena baru diperciki air, jadi periksa bagian yang tidak langsung terlihat.</p>
+<ul>
+<li><strong>Pangkal batang.</strong> Yang baru dipotong tampak lembap. Yang lama kering, kecokelatan, atau lembek.</li>
+<li><strong>Bagian tengah ikatan.</strong> Buka sedikit. Daun yang menguning, menghitam, atau berlendir sering bersembunyi di sana.</li>
+<li><strong>Baunya.</strong> Sayur segar berbau daun. Bau masam atau busuk berarti sudah rusak.</li>
+</ul>
+<p>Lubang kecil di daun biasanya bekas dimakan serangga dan tidak otomatis berarti sayurnya jelek. Namun, jangan juga menganggapnya sebagai bukti bebas pestisida. Sayur berlubang tetap perlu dicuci seperti yang lain.</p>
+<h2>Sayur buah, umbi, dan bumbu</h2>
+<ul>
+<li><strong>Tomat:</strong> kulitnya kencang, tidak pecah. Pilih yang merah untuk hari ini dan yang masih agak keras untuk beberapa hari lagi.</li>
+<li><strong>Terong:</strong> kulit mengilap dan tidak keriput, tangkainya masih hijau.</li>
+<li><strong>Buncis:</strong> patah dengan bunyi renyah. Kalau hanya melengkung, sudah lama dipetik.</li>
+<li><strong>Wortel:</strong> keras dan tidak lentur, tanpa bagian yang berair.</li>
+<li><strong>Kentang:</strong> pilih yang keras. Hindari yang kulitnya hijau atau sudah banyak bertunas.</li>
+<li><strong>Cabai:</strong> tangkainya masih menempel dan segar, kulitnya licin. Periksa dasar bungkusnya, sebab cabai busuk sering berkumpul di bawah.</li>
+<li><strong>Bawang:</strong> kering dan padat. Yang lembek di ujungnya biasanya mulai rusak dari dalam.</li>
+</ul>
+<p>Bentuk yang bengkok atau ukuran yang tidak seragam tidak perlu dipersoalkan. Wortel bercabang sama saja setelah dipotong untuk sop, dan harganya kadang bisa lebih murah.</p>
+<h2>Ikan: periksa beberapa tanda sekaligus</h2>
+<p>Satu tanda saja bisa menipu, jadi lihat semuanya.</p>
+<table>
+<thead>
+<tr>
+<th>Bagian</th>
+<th>Yang dicari</th>
+<th>Yang dihindari</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mata</td>
+<td>jernih dan menonjol</td>
+<td>keruh dan cekung</td>
+</tr>
+<tr>
+<td>Insang</td>
+<td>merah segar</td>
+<td>cokelat, abu-abu, berlendir tebal</td>
+</tr>
+<tr>
+<td>Daging</td>
+<td>padat, kembali setelah ditekan</td>
+<td>lembek, bekas jari tertinggal</td>
+</tr>
+<tr>
+<td>Bau</td>
+<td>seperti laut atau air segar</td>
+<td>busuk atau sangat menyengat</td>
+</tr>
+</tbody></table>
+<p>Perhatikan juga tempatnya. Ikan harus tetap dingin, dan es yang cukup jauh lebih penting daripada tata letak yang rapi. Kalau ikan dibawa keliling berjam-jam tanpa es, lebih baik pilih lauk lain hari itu, walaupun warnanya masih bagus. Tidak semua kerusakan terlihat dari luar.</p>
+<p>Anda boleh bertanya, &quot;Ini datang kapan? Dari tadi pakai es?&quot; Pedagang yang menjaga dagangannya biasanya tidak keberatan menjawab.</p>
+<blockquote>
+<p>Es yang cukup di kotak ikan lebih meyakinkan daripada kata &quot;baru datang, Bu&quot;.</p>
+</blockquote>
+<h2>Tahu: cium lebih dulu</h2>
+<p>Tahu banyak mengandung air sehingga cepat rusak. Tahu yang baik berbau kedelai yang lembut, permukaannya licin tetapi tidak berlendir, dan tidak mudah hancur saat diangkat. Air rendamannya tidak keruh atau berbusa.</p>
+<p>Tahu dengan bau asam yang tajam, permukaan berlendir, atau perubahan warna sebaiknya ditinggalkan. Jangan mencoba menyelamatkannya dengan digoreng kering atau diberi bumbu lebih banyak.</p>
+<p>Tahu kuning ada yang diwarnai kunyit, ada juga yang memakai pewarna lain. Dari warnanya saja sulit dipastikan. Kalau ingin tahu, tanyakan pembuatnya, dan pilih produk dengan asal yang jelas.</p>
+<h2>Tempe: putih, padat, dan menyatu</h2>
+<p>Tempe yang bagus terselimuti lapisan jamur putih yang rata. Kedelainya menyatu dan tidak rontok saat dipotong. Baunya seperti jamur dan kacang.</p>
+<p>Bercak abu-abu atau hitam di sekitar lubang bungkus sering muncul karena jamur tempenya sendiri sudah matang. Tempe seperti ini perlu dimasak lebih cepat. Lain halnya bila ada warna merah muda, hijau, atau kebiruan, lendir, atau bau busuk. Itu tanda untuk tidak membelinya.</p>
+<p>Kalau tempe masih terasa hangat dan jamurnya belum rata, peragiannya mungkin belum selesai. Anda bisa membelinya untuk besok, tetapi jangan dimasak hari itu bila ingin hasil yang padat.</p>
+<p>Di sebagian daerah, orang sengaja memakai tempe yang sudah lewat matang sebagai bumbu. Itu olahan khusus dengan kebiasaan memasaknya sendiri. Kalau Anda tidak terbiasa dan ragu dengan keadaannya, jangan dipakai.</p>
+<h2>Sesampainya di dapur</h2>
+<p>Kesegaran yang dipilih dengan teliti bisa hilang karena belanjaan dibiarkan di meja sampai siang. Kerjakan dengan urutan ini.</p>
+<ol>
+<li><strong>Cuci tangan,</strong> lalu urus ikan lebih dulu. Bersihkan sisik, insang, dan isi perutnya bila belum dikerjakan pedagang.</li>
+<li><strong>Masukkan ikan ke wadah tertutup</strong> dan letakkan di rak kulkas paling bawah, supaya airnya tidak menetes ke makanan lain. Masak hari itu juga. Kalau belum akan dimasak, bekukan segera.</li>
+<li><strong>Simpan tahu di wadah berisi air bersih</strong> di dalam kulkas. Ganti airnya setiap hari dan masak secepatnya.</li>
+<li><strong>Simpan tempe di kulkas</strong> bila tidak dimasak hari itu. Jaga supaya tidak basah.</li>
+<li><strong>Buang daun yang rusak,</strong> bungkus sayur daun dengan kertas atau kain bersih, lalu simpan di laci sayur. Cuci saat akan dimasak, karena daun yang disimpan basah lebih cepat busuk.</li>
+<li><strong>Letakkan kentang dan bawang</strong> di tempat kering, teduh, dan berangin. Pisahkan keduanya.</li>
+</ol>
+<h3>Kalau tidak punya kulkas</h3>
+<p>Belilah ikan, tahu, dan sayur daun hanya untuk sekali masak, lalu masak segera setelah dibeli. Untuk hari berikutnya, andalkan bahan yang lebih tahan seperti kentang, labu, dan wortel. Pedagang yang datang setiap pagi justru sangat membantu, karena Anda tidak perlu menyimpan banyak.</p>
+<h2>Beberapa kebiasaan yang perlu dihindari</h2>
+<ul>
+<li><strong>Memakai talenan yang sama</strong> untuk ikan mentah lalu lalapan tanpa mencucinya dengan sabun. Siapkan dua talenan bila bisa, atau potong sayur mentah lebih dulu.</li>
+<li><strong>Mencuci sayur dengan sabun.</strong> Gunakan air bersih yang mengalir. Gosok pelan bagian yang bertanah.</li>
+<li><strong>Mencicipi untuk memastikan.</strong> Bahan yang mencurigakan jangan dicicipi. Kalau ragu, buang.</li>
+<li><strong>Membekukan ulang ikan</strong> yang sudah lama mencair di luar kulkas.</li>
+<li><strong>Memasak setengah matang.</strong> Masak ikan sampai dagingnya tidak bening lagi dan mudah terlepas dari tulang.</li>
+</ul>
+<h2>Kalau yang memilih orang lain</h2>
+<p>Saat menitip, Anda menyerahkan urusan melihat dan mencium ini kepada pedagang. Itulah sebabnya pedagangnya perlu orang yang Anda percaya. Sebutkan keinginan Anda dengan jelas, misalnya &quot;tomat untuk tiga hari lagi&quot;, lalu periksa barangnya saat diterima.</p>
+<p>TitipO sedang kami siapkan dengan pegangan itu: pembeli memilih sendiri pedagangnya, dan setiap pedagang diperiksa sebelum boleh menerima titipan. Layanan ini belum dibuka.</p>
+<p>Untuk besok pagi, coba satu hal saja. Buka sedikit ikatan bayamnya dan lihat bagian tengahnya sebelum membayar.</p>
+`},{judul:`Utang, kembalian, dan titipan salah pada pedagang langganan`,ringkas:`Tanya jawab tentang urusan kecil yang bisa merenggangkan hubungan pembeli dan pedagang.`,kategori:`Wawasan`,tanggal:`2026-12-23`,urut:`6`,draf:!1,id:`utang-kembalian-dan-titipan-salah`,situs:`titipo`,menit:5,html:`<p>Uang Anda Rp50.000, belanjanya Rp18.000, dan pedagang belum punya kembalian. &quot;Besok saja, Bu.&quot; Besoknya ia lupa. Anda ingat, tetapi sungkan menagih karena jumlahnya tidak seberapa. Seminggu kemudian, rasanya masih mengganjal.</p>
+<p>Hubungan dengan pedagang langganan jarang rusak oleh masalah besar. Lebih sering karena hal kecil yang didiamkan. Berikut pertanyaan yang biasa muncul, dari sisi pembeli maupun pedagang.</p>
+<h2>Soal utang</h2>
+<h3>Bolehkah berutang ke pedagang sayur?</h3>
+<p>Itu tergantung kesepakatan Anda berdua. Di banyak tempat, belanja dulu dan bayar kemudian sudah biasa. Yang perlu diingat, uang pedagang keliling berputar cepat. Hasil jualan hari ini sering menjadi modal kulakan besok.</p>
+<p>Contohnya begini, dengan angka contoh. Seorang pedagang memerlukan Rp300.000 untuk belanja setiap pagi. Kalau enam pelanggan masing-masing menunda Rp20.000, ada Rp120.000 yang tidak bisa dibawa ke pasar. Bagi setiap pembeli jumlahnya kecil. Bagi pedagang, modal belanja besok berkurang 40 persen.</p>
+<p>Kalau terpaksa berutang, sebutkan kapan akan dibayar, dan pilih hari yang memang Anda sanggupi. &quot;Jumat, ya, setelah gajian&quot; jauh lebih menenangkan daripada &quot;nanti, ya&quot;.</p>
+<h3>Saya belum bisa membayar pada hari yang dijanjikan. Sebaiknya bagaimana?</h3>
+<p>Temui atau kabari dia sebelum hari itu lewat. Bayar sebagian bila bisa, lalu sebutkan tanggal baru. Jangan menghindar dengan tidak keluar rumah saat gerobaknya lewat. Pedagang biasanya menyadarinya, dan ia kehilangan dua hal sekaligus: uangnya dan pelanggannya.</p>
+<h3>Saya pedagang. Bagaimana menagih tanpa membuat orang malu?</h3>
+<p>Tagih secara pribadi, jangan di depan pembeli lain. Sebutkan tanggal dan jumlahnya, lalu beri pilihan yang mudah dijawab: &quot;Bu, yang hari Selasa ada dua puluh ribu. Mau sekalian hari ini atau Jumat?&quot;</p>
+<p>Menagih lebih awal terasa lebih ringan. Utang tiga hari mudah dibicarakan. Utang dua bulan sudah bercampur lupa, dan masing-masing punya angka sendiri.</p>
+<h3>Bagaimana menolak orang yang ingin berutang lagi?</h3>
+<p>Buat aturan yang sama untuk semua orang, misalnya utang lama dilunasi dulu sebelum mengambil lagi, atau ada batas jumlah tertentu. Penolakan menjadi lebih mudah karena alasannya aturan, bukan orangnya. &quot;Maaf, Bu, modal saya terbatas. Yang kemarin dulu, ya, nanti boleh ambil lagi.&quot;</p>
+<p>Anda juga boleh tidak memberi utang sama sekali. Sampaikan dengan ramah sejak awal dan terapkan ke semua pelanggan.</p>
+<h3>Catatan utang siapa yang dipakai kalau angkanya berbeda?</h3>
+<p>Cegah dengan mencatat di depan orangnya. Tulis tanggal, barang, dan jumlah, lalu bacakan. Pembeli bisa memotret halaman itu atau menulisnya sendiri. Kalau telanjur berbeda, telusuri bersama dari barang yang dibeli, bukan dari jumlah akhirnya. Orang lebih mudah ingat &quot;hari itu saya beli ikan&quot; daripada &quot;utang saya tiga puluh tujuh ribu&quot;.</p>
+<blockquote>
+<p>Catatan yang dibuat bersama menjaga hubungan lebih baik daripada ingatan siapa pun.</p>
+</blockquote>
+<h2>Soal kembalian</h2>
+<h3>Pedagang tidak punya kembalian. Apa pilihan yang adil?</h3>
+<p>Ada beberapa, dan sebaiknya Anda yang memilih:</p>
+<ul>
+<li>kembalian dicatat sebagai titipan uang untuk belanja besok,</li>
+<li>barang ditambah senilai kembalian, kalau Anda memang membutuhkannya,</li>
+<li>pembayaran dilakukan besok,</li>
+<li>pembayaran lewat transfer atau kode QR, bila pedagang menerimanya.</li>
+</ul>
+<p>Pada contoh di awal, kembaliannya Rp32.000. Jumlah sebesar itu sebaiknya langsung ditulis. Bagi pedagang, menawarkan pilihan lebih baik daripada langsung memasukkan barang tambahan ke kantong pembeli.</p>
+<h3>Kembaliannya kurang seribu. Pantaskah ditanyakan?</h3>
+<p>Pantas, asalkan caranya baik dan segera. Hitung di tempat, lalu katakan, &quot;Coba dihitung lagi, Pak, sepertinya kurang seribu.&quot; Pedagang yang melayani beberapa orang sekaligus bisa saja salah hitung. Kalau Anda ingin mengikhlaskan, ikhlaskan sungguh-sungguh dan jangan diceritakan ke tetangga.</p>
+<h3>Bagaimana kalau kembaliannya kelebihan?</h3>
+<p>Kembalikan. Selisih Rp5.000 bisa menghapus untung dari beberapa ikat sayur. Kejujuran seperti ini juga diingat orang, dan suatu hari Anda mungkin memerlukan kelonggaran yang sama.</p>
+<h2>Soal titipan yang salah</h2>
+<h3>Saya minta bayam, yang datang kangkung. Siapa yang menanggung?</h3>
+<p>Lihat dulu pesannya. Patokan sederhana ini bisa disepakati sejak awal:</p>
+<table>
+<thead>
+<tr>
+<th>Kejadian</th>
+<th>Yang menanggung</th>
+<th>Jalan tengah</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Pesan jelas, barang salah</td>
+<td>Pedagang</td>
+<td>Ditukar atau tidak jadi dibayar</td>
+</tr>
+<tr>
+<td>Pesan tidak jelas</td>
+<td>Keduanya</td>
+<td>Diterima dengan potongan harga</td>
+</tr>
+<tr>
+<td>Pembeli batal setelah barang dibeli</td>
+<td>Pembeli</td>
+<td>Dibayar, atau membantu mencari pembeli lain</td>
+</tr>
+</tbody></table>
+<p>Tidak semua hal harus dihitung sampai ke rupiah terakhir. Kalau kangkungnya masih bisa dimasak, menerimanya mungkin lebih mudah bagi semua orang. Tetap sampaikan bahwa pesanan Anda berbeda, supaya tidak terulang.</p>
+<h3>Barang yang dititip ternyata busuk di dalam. Berapa lama masih wajar mengeluh?</h3>
+<p>Secepatnya, sebaiknya pada hari yang sama. Foto barangnya dan jangan langsung dibuang. Kentang yang busuk di tengah sulit dilihat siapa pun dari luar, jadi mulailah dengan memberi tahu, tanpa menuduh. Bayam yang baru dikeluhkan tiga hari kemudian susah dinilai, karena cara menyimpannya di rumah juga berpengaruh.</p>
+<p>Bagi pedagang, mengganti satu barang yang memang rusak biasanya lebih murah daripada kehilangan pelanggan. Catat juga dari pemasok mana barang itu berasal.</p>
+<h3>Harga di pasar naik setelah saya menitip. Apakah saya harus membayar harga baru?</h3>
+<p>Kalau tidak ada kesepakatan, wajar bila keduanya merasa benar. Karena itu, pasang batas saat menitip: &quot;Kalau cabai di atas sekian, belikan separuhnya.&quot; Pedagang pun sebaiknya mengabari sebelum membeli, saat pilihan masih terbuka. Memberi tahu di depan pagar sudah terlambat, sebab barangnya telanjur dibayar.</p>
+<h3>Saya lupa membatalkan. Pedagang sudah membawa barangnya.</h3>
+<p>Minta maaf dan ambil barangnya kalau sanggup. Kalau tidak bisa semua, ambil yang paling cepat rusak, karena itulah yang paling sulit ia jual kembali. Pembatalan yang dikirim sebelum ia ke pasar hampir tidak merugikan siapa pun.</p>
+<h2>Aturan kecil yang bisa disepakati bersama</h2>
+<p>Luangkan beberapa menit saat gerobak sedang sepi, lalu sepakati:</p>
+<ol>
+<li>jam terakhir menitip dan membatalkan,</li>
+<li>apa yang dilakukan bila barang kosong atau harganya naik,</li>
+<li>batas utang dan hari membayarnya,</li>
+<li>tempat mencatat kembalian yang tertunda,</li>
+<li>cara menyampaikan keluhan.</li>
+</ol>
+<p>Tidak perlu surat perjanjian. Ditulis di halaman depan buku pedagang, atau dikirim lewat satu pesan WhatsApp, sudah cukup.</p>
+<h2>Kapan sebaiknya berhenti berlangganan?</h2>
+<p>Kesalahan yang sesekali terjadi itu wajar. Lain halnya bila timbangan berulang kali kurang, atau janji membayar berkali-kali dilanggar, padahal sudah dibicarakan. Anda boleh berhenti. Selesaikan dulu utang dan kembalian yang tersisa, lalu tetaplah bertegur sapa. Anda masih akan bertemu di gang yang sama.</p>
+<h2>Yang kami pelajari untuk TitipO</h2>
+<p>TitipO sedang kami siapkan agar pembeli bisa menitip kepada pedagang pilihannya dengan daftar tertulis dan jadwal antar yang jelas. Harapannya, salah paham soal pesanan bisa berkurang. Layanannya belum dibuka, dan urusan rasa percaya tetap berada di tangan Anda berdua.</p>
+<p>Kalau hari ini ada kembalian atau utang kecil yang masih mengganjal, besok pagi adalah waktu yang baik untuk membereskannya. Biasanya cukup satu menit di depan pagar.</p>
 `}],dt=e=>new Date(`${e}T00:00:00`).toLocaleDateString(`id-ID`,{day:`numeric`,month:`long`,year:`numeric`}),ft=e=>h[e.situs]??b,pt=ut.length>0;function mt({d:e,kecuali:t}){let n=t?ut.filter(e=>e!==t).slice(0,3):e===b?ut.slice(0,6):ut;return n.length?w.jsx(`section`,{className:`artikel-daftar`,id:t?void 0:`artikel`,"aria-labelledby":`j-artikel`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-artikel`,judul:t?`Baca juga`:e===b?`Cerita dan pengetahuan dari ekosistem`:`Artikel ${e.nama}`}),w.jsx(`ul`,{children:n.map(t=>w.jsxs(`li`,{style:{"--accent":ft(t).aksen},children:[w.jsxs(`p`,{className:`artikel-info`,children:[w.jsx(`b`,{children:t.kategori}),e===b&&t.situs!==`chefgenie`?`${ft(t).nama}, `:``,dt(t.tanggal)]}),w.jsx(`h3`,{children:t.judul}),w.jsx(`p`,{children:t.ringkas}),w.jsx(nt,{href:ft(t)===e?`./artikel/${t.id}/`:`${g(ft(t))}artikel/${t.id}/`,"aria-label":`Baca: ${t.judul}`,children:`Baca artikel`})]},t.situs+t.id))})]})}):null}var ht=new URL(`alur-lumbung-BYld3kNx.webp`,import.meta.url).href,gt=new URL(`alur-pasaree-7xvOv38d.webp`,import.meta.url).href,_t=new URL(`alur-pawonee-mcNc1tcA.webp`,import.meta.url).href,vt=new URL(`alur-pedaree-MxTGH7-5.webp`,import.meta.url).href,yt=new URL(`alur-titeny-BCtvvCBZ.webp`,import.meta.url).href,bt=new URL(`alur-titipo-BtzFmUeu.webp`,import.meta.url).href,xt=new URL(`daun-zaRriPNJ.webp`,import.meta.url).href,St=Object.assign({"../aset/alur-lumbung.webp":ht,"../aset/alur-pasaree.webp":gt,"../aset/alur-pawonee.webp":_t,"../aset/alur-pedaree.webp":vt,"../aset/alur-titeny.webp":yt,"../aset/alur-titipo.webp":bt});function Ct({aktif:e,judul:t}){return w.jsxs(`section`,{className:`perjalanan`,id:`perjalanan`,"aria-labelledby":`j-perjalanan`,children:[w.jsx(`img`,{className:`daun kiri`,src:xt,alt:``,loading:`lazy`}),w.jsx(`img`,{className:`daun kanan`,src:xt,alt:``,loading:`lazy`}),w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-perjalanan`,label:`Perjalanan Pangan ChefGenie`,judul:t}),w.jsx(`ol`,{className:`alur`,children:y.map(([t,n],r)=>w.jsxs(`li`,{className:t===e?`aktif`:void 0,children:[w.jsx(`img`,{src:St[`../aset/alur-${t}.webp`],alt:``,width:`456`,height:`318`,loading:`lazy`}),w.jsxs(`div`,{children:[w.jsxs(`h3`,{children:[w.jsx(`span`,{className:`nomor`,children:r+1}),t===e?h[t].nama:w.jsx(`a`,{href:g(h[t]),children:h[t].nama})]}),w.jsx(`p`,{children:n})]})]},t))}),w.jsxs(`p`,{className:`siklus`,children:[w.jsx(lt,{n:`daur`}),w.jsxs(`span`,{children:[w.jsx(`b`,{children:`Siklus berkelanjutan:`}),` wawasan dari Titeny membantu keputusan produksi, distribusi, dan konsumsi berikutnya.`]})]}),w.jsx(`p`,{className:`catatan`,children:`Ini rancangan alur. Sambungan data dan transaksi antarlayanan masih kami siapkan.`})]})]})}var wt=Object.assign({"../aset/kartu-lumbung.webp":l,"../aset/kartu-pasaree.webp":u,"../aset/kartu-pawonee.webp":d,"../aset/kartu-pedaree.webp":f,"../aset/kartu-titeny.webp":p,"../aset/kartu-titipo.webp":m}),Tt=`titipo`,Et=document.documentElement.dataset.artikel;c.createRoot(document.getElementById(`root`)).render(Et?w.jsx(function({d:e,id:t}){let n=ut.find(n=>n.id===t&&ft(n)===e),r=C.useRef(null),[i,a]=C.useState(null),[o,s]=C.useState(null);return C.useEffect(()=>{let e=()=>{let e=getSelection(),t=e.toString().replace(/\s+/g,` `).trim();if(e.isCollapsed||!r.current?.contains(e.anchorNode)||!r.current.contains(e.focusNode)||t.length<12||t.length>280)return a(null);let n=e.getRangeAt(0).getBoundingClientRect();a({teks:t,x:Math.min(Math.max(n.left+n.width/2,100),innerWidth-100)+scrollX,y:n.bottom+scrollY+12})};return document.addEventListener(`selectionchange`,e),()=>document.removeEventListener(`selectionchange`,e)},[]),w.jsxs(w.Fragment,{children:[w.jsx(at,{d:e,artikel:n,ajakan:[`#ajakan`,e===b?`Ikut Membangun`:`Beri Masukan`],menu:[[`#artikel`,`Artikel`],[`#perjalanan`,`Ekosistem`]]}),w.jsxs(`main`,{style:{"--accent":e.aksen},children:[w.jsxs(`article`,{className:`artikel`,children:[w.jsxs(`header`,{children:[w.jsx(rt,{ikon:e===b?`hemat`:n.situs,children:n.kategori}),w.jsx(`h1`,{children:n.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:n.ringkas}),w.jsxs(`div`,{className:`artikel-alat`,children:[w.jsxs(`p`,{children:[dt(n.tanggal),`, `,n.menit,` menit baca`]}),w.jsx(k,{d:e,artikel:n,kelas:`tombol kedua`,children:`Bagikan artikel`})]})]}),w.jsx(`div`,{className:`prosa`,ref:r,dangerouslySetInnerHTML:{__html:n.html}}),w.jsx(`p`,{className:`petunjuk`,children:`Sorot satu kalimat untuk membagikannya sebagai gambar.`}),ut.length>1||w.jsxs(nt,{href:`#awal`,children:[`Kembali ke `,e.nama]})]}),w.jsx(mt,{d:e,kecuali:n}),w.jsx(ot,{d:e,judul:e===b?`Bergabung dengan Ekosistem ChefGenie`:e.ajakan[0],teks:e===b?`Mari bersama membangun masa depan pangan Indonesia yang lebih baik.`:e.ajakan[1]})]}),w.jsx(st,{d:e}),i&&!o&&w.jsx(`button`,{type:`button`,className:`tombol utama sorot`,style:{left:i.x,top:i.y},onMouseDown:e=>e.preventDefault(),onClick:()=>s(Ee(e,n,i.teks)),children:`Bagikan kutipan`}),o&&w.jsx(we,{it:o,tutup:()=>{s(null),a(null)}})]})},{d:h[Tt]??b,id:Et}):w.jsx(function({slug:e}){let t=h[e];return w.jsxs(w.Fragment,{children:[w.jsx(at,{d:t,ajakan:[`#ajakan`,`Beri Masukan`],menu:[[`#masalah`,`Masalah`],[`#cara`,`Cara Kerja`],[`#perjalanan`,`Ekosistem`],...pt?[[`#artikel`,`Artikel`]]:[]]}),w.jsxs(`main`,{style:{"--accent":t.aksen},children:[w.jsxs(`section`,{className:`hero hero-divisi`,id:`awal`,children:[w.jsx(`div`,{className:`hero-foto`,children:w.jsx(`img`,{src:wt[`../aset/kartu-${e}.webp`],width:`680`,height:`700`,fetchPriority:`high`,alt:`Ilustrasi ${t.nama}`})}),w.jsx(`div`,{className:`wadah`,children:w.jsxs(`div`,{className:`hero-teks`,children:[w.jsx(rt,{ikon:e,children:t.kategori}),w.jsx(`h1`,{children:t.judul}),w.jsx(`p`,{className:`pembuka-teks`,children:t.ringkas}),w.jsxs(`div`,{className:`deret`,children:[w.jsx(tt,{href:`#cara`,children:t.cta}),w.jsx(tt,{jenis:`kedua`,panah:!1,href:`#masalah`,children:`Masalah yang Diselesaikan`})]})]})})]}),w.jsx(`section`,{className:`masalah`,id:`masalah`,"aria-labelledby":`j-masalah`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-masalah`,label:`Masalah dan Jawaban`,judul:`Masalah yang kami lihat`,children:t.cerita}),w.jsx(`ul`,{children:t.jawaban.map(([e,n])=>w.jsxs(`li`,{children:[w.jsx(`h3`,{children:e}),w.jsxs(`p`,{children:[w.jsxs(`b`,{children:[`Jawaban `,t.nama]}),n]})]},e))})]})}),w.jsx(`section`,{className:`cara`,id:`cara`,"aria-labelledby":`j-cara`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsx(it,{id:`j-cara`,judul:`Cara kerjanya`}),w.jsx(`ol`,{children:t.langkah.map(([e,t],n)=>w.jsxs(`li`,{children:[w.jsx(`span`,{className:`nomor`,children:n+1}),w.jsx(`h3`,{children:e}),w.jsx(`p`,{children:t})]},e))})]})}),w.jsx(`section`,{className:`pengguna`,"aria-labelledby":`j-pengguna`,children:w.jsxs(`div`,{className:`wadah`,children:[w.jsxs(`div`,{children:[w.jsx(`h2`,{id:`j-pengguna`,children:`Untuk siapa`}),w.jsx(`dl`,{children:t.pengguna.map(([e,t])=>w.jsxs(`div`,{children:[w.jsx(`dt`,{children:e}),w.jsx(`dd`,{children:t})]},e))})]}),w.jsxs(`aside`,{children:[w.jsxs(`h2`,{children:[w.jsx(`span`,{className:`bulat`,children:w.jsx(lt,{n:e})}),`Sampai mana sekarang`]}),w.jsxs(`p`,{children:[t.nama,` masih berupa ide yang sedang kami siapkan, dan belum dibuka untuk umum.`]}),w.jsx(`p`,{children:t.mulai}),w.jsxs(nt,{href:_(t),children:[`Baca dokumen `,t.nama]})]})]})}),w.jsx(Ct,{aktif:e,judul:`${t.nama} dalam Ekosistem ChefGenie`}),w.jsx(mt,{d:t}),w.jsx(ot,{d:t,judul:t.ajakan[0],teks:t.ajakan[1]})]}),w.jsx(st,{d:t})]})},{slug:Tt}));
